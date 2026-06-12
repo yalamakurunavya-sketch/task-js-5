@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        const disneys = [{ id: 1, title: "Moana", genre: "Animation", year: 2016, rating: 7.6, language: "English" },
+        { id: 2, title: "Encanto", genre: "Animation", year: 2021, rating: 7.2, language: "Telugu" },
+        { id: 3, title: "Zootopia", genre: "Animation", year: 2016, rating: 8.2, language: "English" },
+        { id: 4, title: "Big Hero 6", genre: "Animation", year: 2014, rating: 7.8, language: "Telugu" }];
+        //1
+        // const movie = disneys.map(disney => ({
+        //     id: disney.id, title: disney.title, genre: disney.genre,
+        //     year: disney.year, rating: disney.rating, language: disney.language
+        // }));
+        // console.log(movie);
+        console.log(disneys);
+        //2
+        const searchTitle = "moana";
+        const result = disneys.filter(disney => disney.title.toLowerCase() === searchTitle.toLowerCase());
+        console.log(result);
+        //3
+        const genre = "animation";
+        const genres = disneys.filter(disney => disney.genre.toUpperCase() === genre.toUpperCase());
+        console.log(genres);
+        //4
+        const languages = disneys.filter(disney => disney.language === "Telugu");
+        console.log(languages);
+        //5
+        const ratings = disneys.reduce((max, disney) => disney.rating > max.rating ? disney : max);
+        console.log(ratings);
+        //6
+        const lowestRatings = disneys.reduce((min, disney) => disney.rating < min.rating ? disney : min);
+        console.log(lowestRatings);
+        //7
+        const inputYear = 2015;
+        const years = disneys.filter(disney => disney.year > inputYear);
+        console.log(years);
+        //8
+        const movieRating = disneys.filter(disney => disney.rating > 8);
+        console.log(movieRating);
+        //9
+        const genreCount = disneys.reduce((acc, disney) => { acc[disney.genre] = (acc[disney.genre] || 0) + 1; return acc; }, {});
+        console.log(genreCount);
+        //10
+        const sortedMovies = disneys.sort((a, b) => b.rating - a.rating);
+        console.log(sortedMovies);
+        //11
+        const sortedYear = disneys.sort((a, b) => b.year - a.year);
+        console.log(sortedYear);
+        //12
+        const totalMovies = disneys.length;
+        console.log(totalMovies);
+
+        const highestRating = disneys.reduce((max, disney) => disney.rating > max.rating ? disney : max);
+        console.log(highestRating);
+
+        const lowestRating = disneys.reduce((min, disney) => disney.rating < min.rating ? disney : min);
+        console.log(lowestRating);
+
+        const averageRating = disneys.reduce((sum, disney) => sum + disney.rating, 0) / disneys.length;
+        console.log(averageRating);
+
+        const totalActionMovies = disneys.filter(disney => disney.genre === "Action").length;
+        console.log(totalActionMovies);
+
+        const totalDramaMovies = disneys.filter(disney => disney.genre === "Drama").length;
+        console.log(totalDramaMovies);
+
+        const totalComedyMovies = disneys.filter(disney => disney.genre === "Comedy").length;
+        console.log(totalComedyMovies);
+
+        const totalScifiMovies = disneys.filter(disney => disney.genre === "Sci-fi").length;
+        console.log(totalScifiMovies);
+
+        const totalLanguages = new Set(disneys.map(disney => disney.language)).size;
+        console.log(totalLanguages);
+        //13
+        const top5Movies = disneys.sort((a, b) => b.rating - a.rating).slice(0, 5);
+        console.log(top5Movies);
+        //14
+        const startWith = disneys.filter(disney => disney.title.startsWith("Z"));
+        console.log(startWith);
+        //15
+        const startWithWord = disneys.filter(disney => disney.title.startsWith("Big"));
+        console.log(startWithWord);
+        //16
+        const english = disneys.filter(disney => disney.language === "English").map(disney => disney.title);
+        console.log(english);
+
+        const telugu = disneys.filter(disney => disney.language === "Telugu").map(disney => disney.title);
+        console.log(telugu);
+        //17
+        const recommendedMovies = disneys.filter(disney => disney.rating > 7 && disney.year > 2020).map(disney => disney.title);
+        console.log(recommendedMovies);
+    </script>
+</body>
+
+</html>
